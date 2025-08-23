@@ -1,30 +1,25 @@
-# from setuptools import setup, find_packages
-
-# setup(
-#     name="gnuplot_gen",
-#     version="0.1",
-#     packages=find_packages(),
-#     entry_points={
-#         "console_scripts": [
-#             "gnuplot-gen = gnuplot_gen.cli:main"
-#         ]
-#     },
-#     install_requires=[],
-# )
 
 from setuptools import setup, find_packages
 
 setup(
-    name="gnuplot_gen",
-    version="0.1.0",
+    name='gplotter',
+    version='0.1.1',
+    author='Kishan Tamboli',
+    author_email='kishant@iitbhilai.ac.in',
+    description='CLI-based GNUPlot script generator',
+    long_description=open('README.md').read(),
+    long_description_content_type='text/markdown',
+    url='https://github.com/KishantLab/gplotter.git',
     packages=find_packages(),
     entry_points={
         'console_scripts': [
-            'gnuplot-gen=gnuplot_gen.cli:main',
+            'gplotter=gnuplot_gen.cli:main',
         ],
     },
-    install_requires=[],
-    author="KISHAN TAMBOLI",
-    description="CLI-based GNUPlot script generator with auto-header detection",
+    classifiers=[
+        'Programming Language :: Python :: 3',
+        'License :: OSI Approved :: MIT License',
+    ],
+    python_requires='>=3.7',
 )
 

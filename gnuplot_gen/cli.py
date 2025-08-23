@@ -6,8 +6,8 @@ from .utils import detect_headers_and_legends
 def main():
     parser = argparse.ArgumentParser(description="Auto GNUPlot script generator")
     parser.add_argument("input", help="Input data file")
-    parser.add_argument("-o", "--output", help="Output plot file (e.g., output.eps)", default="output.eps")
-    parser.add_argument("--font", type=int, default=14, help="Font size")
+    parser.add_argument("-o", "--output", help="Output plot file (e.g., output.eps)", default="output")
+    parser.add_argument("--font_size", type=int, default=14, help="Font size")
     parser.add_argument("--xlabel", help="X-axis label")
     parser.add_argument("--ylabel", help="Y-axis label")
     parser.add_argument("--title", help="Plot title")
@@ -31,7 +31,10 @@ def main():
     parser.add_argument("--yrange_max", type=float, help="Maximum Y range")
     parser.add_argument("--y_x_diff", type=float, help="Difference between Y and X values for histogram")
     parser.add_argument("--colors", nargs="+", help="Colors for the plot lines/box")
-
+    parser.add_argument("--width", type=float, default=8, help="Width of the plot in inches")
+    parser.add_argument("--hight", type=float, default=6, help="Height of the plot in inches")
+    parser.add_argument("--font", default="Helvetica", help="Font type for the plot")
+    parser.add_argument("--rotate", type=int, default=None, help="Rotation angle for the plot (in degrees)")
     args = parser.parse_args()
 
     columns = args.columns
@@ -47,7 +50,7 @@ def main():
         input_file=args.input,
         output_file=args.output,
         plot_type=args.plot_type,
-        font_size=args.font,
+        font_size=args.font_size,
         xlabel=args.xlabel,
         ylabel=args.ylabel,
         title=args.title,
@@ -68,8 +71,11 @@ def main():
         xrange_max=args.xrange_max,
         yrange_min=args.yrange_min,
         yrange_max=args.yrange_max,
-        y_x_diff=args.y_x_diff
-
+        y_x_diff=args.y_x_diff,
+        font=args.font,
+        width=args.width,
+        hight=args.hight,
+        rotate=args.rotate,
     )
 
     script_path = args.output + ".p"
