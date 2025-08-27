@@ -28,6 +28,15 @@ def generate_gnuplot_script(
     width=8,
     hight=6,
     rotate=None,
+    line_type=False,
+    point_type=None,
+    line_width=2,
+    left_in_off=None,
+    right_in_off=None,
+    bottom_in_off=None,
+    top_in_off=None,
+    point_size=None
+
 ):
     if not columns:
         columns = [2]
@@ -79,6 +88,8 @@ def generate_gnuplot_script(
     f"set ytics {y_x_diff}\n" if y_x_diff is not None else None,
     f"set xtics rotate by {rotate}\n" if rotate is not None else None,
     f"set title '{title}'\n" if title else None,
+    f"set offsets {left_in_off or 0},{right_in_off or 0},{bottom_in_off or 0},{top_in_off or 0}\n" if left_in_off is not None or right_in_off is not None or bottom_in_off is not None or top_in_off is not None else None,
+    f"set pointsize '{point_size}'\n" if point_size is not None else None,
     ]))
 
 
@@ -87,13 +98,17 @@ def generate_gnuplot_script(
         script += "set style data histograms\nset style fill solid 1.00 border lt -1\nset boxwidth 0.9 absolute\n"
     elif plot_type == "boxes":
         script += "set style fill solid\n"
-
+    elif plot_type == "line":
+        script += "set style data linespoints\nset style fill solid 1.0 border -1\n"
     # Generate plot commands
     plot_cmds = []
     for i, col in enumerate(columns):
         title_str = legends[i] if i < len(legends) else f"Col {col}"
-        color_str = f"lc rgb "'{colors[i]}'"" if colors and i < len(colors) else ""
-        using_str = f"using {col}:xtic(1)" if plot_type == "histogram" else f"using 1:{col}"
+        color_str = f"lc rgb '{colors[i]}'" if colors and i < len(colors) else ""
+        using_str = f"using {col}:xtic(1)" if plot_type == "histogram" else f"using ($0):{col}:xtic(1)"
+        line_type_str = f"lt {i + 1}" if line_type and plot_type == "line" else ""
+        line_point_type_str = f"pt {point_type}" if point_type and plot_type == "line" else ""
+        line_width_str = f"lw {line_width}" if line_width and plot_type == "line" else ""
         with_what = {
             "line": "with linespoints",
             "scatter": "with points pointtype 7",
@@ -101,7 +116,7 @@ def generate_gnuplot_script(
             "histogram": "",
             "boxes": "with boxes"
         }[plot_type]
-        plot_cmds.append(f"'{input_file}' {using_str} title '{title_str}' {with_what} {color_str}")
+        plot_cmds.append(f"'{input_file}' {using_str} title '{title_str}' {with_what} {color_str} {line_type_str} {line_point_type_str} {line_width_str}")
 
     script += "plot \\\n    " + ", \\\n    ".join(plot_cmds) + "\n"
     return script

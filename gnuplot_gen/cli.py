@@ -35,6 +35,14 @@ def main():
     parser.add_argument("--hight", type=float, default=6, help="Height of the plot in inches")
     parser.add_argument("--font", default="Helvetica", help="Font type for the plot")
     parser.add_argument("--rotate", type=int, default=None, help="Rotation angle for the plot (in degrees)")
+    parser.add_argument("--line_type", action="store_true", help="add line type increemently with number")
+    parser.add_argument("--point_type", type=int, default=None, help="Point type for the plot")
+    parser.add_argument("--line_width", type=int, default=2, help="Line width for the plot")
+    parser.add_argument("--left_in_off", type=float, default=None, help="Left inside offset for the plot")
+    parser.add_argument("--right_in_off", type=float, default=None, help="Right inside offset for the plot")
+    parser.add_argument("--bottom_in_off", type=float, default=None, help="Bottom inside offset for the plot")
+    parser.add_argument("--top_in_off", type=float, default=None, help="Top inside offset for the plot")
+    parser.add_argument("--point_size", type=float, default=None, help="set point size for line plot")
     args = parser.parse_args()
 
     columns = args.columns
@@ -76,6 +84,14 @@ def main():
         width=args.width,
         hight=args.hight,
         rotate=args.rotate,
+        line_type=args.line_type,
+        point_type=args.point_type,
+        line_width=args.line_width,
+        left_in_off=args.left_in_off,
+        right_in_off=args.right_in_off,
+        bottom_in_off=args.bottom_in_off,
+        top_in_off=args.top_in_off,
+        point_size=args.point_size
     )
 
     script_path = args.output + ".p"

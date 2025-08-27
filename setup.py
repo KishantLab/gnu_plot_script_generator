@@ -3,7 +3,7 @@ from setuptools import setup, find_packages
 
 setup(
     name='gplotter',
-    version='0.1.1',
+    version='0.1.2',
     author='Kishan Tamboli',
     author_email='kishant@iitbhilai.ac.in',
     description='CLI-based GNUPlot script generator',
