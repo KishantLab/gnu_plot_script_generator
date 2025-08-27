@@ -79,16 +79,9 @@ gnuplot plot.gnu
 
 ---
 
-## 🛠 Development
+## Color Chart use by default by GNU 
 
-To run locally:
-
-```bash
-git clone https://github.com/yourusername/gnuplot-gen.git
-cd gnuplot-gen
-pip install -e .
-gnuplot-gen --help
-```
+![Color_chart](gnu_plot_color_code.png)
 
 ---
 
